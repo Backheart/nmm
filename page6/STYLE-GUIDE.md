@@ -1,0 +1,62 @@
+# Ndagire Mariam Media (NMM) site: style guide and handover notes
+
+Use this file to brief anyone (or any new chat) so a new page matches the existing ones. Last updated with Page 7 (STAPAC Festival).
+
+## Files
+- `index.html`: all pages live here. Shared navbar at the top, shared footer at the bottom, and one `<div class="page">` per page between them.
+- `styles.css`: all styling, one commented block per page (Page 1 first). The very last rule sets the heading fonts.
+- `script.js`: shared menu + page router first, then Home page code, then Film page code. Each page's code only runs if its page exists.
+- `images/`: every photo and icon. Names are descriptive and prefixed by page (e.g. `p6-hero.jpg`, `p7-bg-rects.webp`).
+
+## Page map (route -> div id -> where it is linked from)
+| Page | Route | Div id | Opened from |
+|---|---|---|---|
+| 1 Home | `#/` | `#page-home` | Navbar logo |
+| 2 The Land of Movies | `#/film-house` | `#page-film` | Home card "Movie Production House" |
+| 3 Film & Performing Arts School (MNFPAC) | `#/film-school` | `#page-school` | Home card "MNFPAC Film School" |
+| 4 Theatre Residency (MNTR) | `#/residency` | `#page-residency` | Home card "MNTR" |
+| 5 Friday Night Lights | `#/friday-night-lights` | `#page-friday` | Home card "Friday Night Lights" |
+| 6 The Next Uganda Music Icon | `#/music-icon` | `#page-music` | Home card "ICON Music Show" |
+| 7 STAPAC Festival | `#/stapac` | `#page-stapac` | Home card "STAPAC" |
+
+Home program cards are `<article class="pc" data-prog="..." data-href="#/route">`. The "More Info" button goes to `data-href` when it exists; without it, it opens the contact form with the program name filled in (Audio Drama, Ekinauganda in Cinema and Theatre Festival still work that way).
+
+## Adding a new page
+1. In `index.html`, add `<div id="page-NAME" class="page" hidden> ... </div>` before the footer.
+2. In `script.js` (router), add it to `PAGES`, `ROUTES` (e.g. `'#/NAME':'NAME'`), `TITLES` and the `pageOf()` helper.
+3. Link to it anywhere with `href="#/NAME"`, or add `data-href="#/NAME"` to a home program card. Opening that link in a new browser tab loads straight onto that page.
+4. Keep the new page's code in its own `(function(){ if(!document.getElementById('some-id-on-that-page'))return; ... })();` block.
+5. Page layout pattern: `<header class="hero3">` (full-width photo + `.cap3` caption) then `<main class="canvas p3 p6 pN">` containing `<img class="abg" ...>` (the blurred canvas) and the numbered sections.
+
+## Typography
+- **H1 and H2 on every page: Hanuman** (700/900). Enforced by the last rule in `styles.css`: `h1,h2{font-family:'Hanuman',Georgia,serif!important}`.
+- **Everything else: Inter** (300 to 800), 16px base, line-height 1.55. Both fonts come from one Google Fonts link in `<head>`.
+- Navbar links 14px weight 500. H1 never above 3.25rem. Section headings `clamp(1.5rem, 2.2vw, 2rem)`. Body/cards 14 to 16px.
+- Sub-headings inside pages use the `.h-up` class (bold, uppercase, letter-spaced) and are still `<h2>`.
+- Ticker (home): weight 300, `clamp(1rem, 1.5vw, 1.35rem)`, never wraps.
+
+## Colors (CSS variables in `:root`)
+- Cream `#FFF1E6`, taupe `#E8DDD3`, charcoal text `#1E1E1E`, crimson headings `#8B261D`, rust `#8B3A2B`, amber `#D9822B`, royal blue CTA `#2563EB`, gold hero title (Page 6) `#E5A93B`, STAPAC brown `#6E3B23`.
+- Frosted panels: `rgba(195,188,188,.45)` + `backdrop-filter: blur(12px)`.
+- Lower-page canvas: `#E5E0DD` over the blurred `images/background-blur.jpg`, tinted warm. Coral glow: `radial-gradient(... rgba(235,115,115,.32) ...)` on a wrapper with `isolation:isolate`.
+
+## Layout rules
+- Section width `min(92%, 1180px)`, centered. 80px (`--gap`) between major sections. Pages 6 and 7 use `max-width: 960px` wrappers.
+- Grid and flexbox for layout. `position:absolute` only for layering inside a card or banner, and decorative shapes.
+- Photo cards: `border-radius` 14 to 16px, `overflow:hidden`, inner image zooms `scale(1.05)` on hover. Transitions `0.35s cubic-bezier(0.22, 1, 0.36, 1)` (`--t`).
+
+## Decorative background shapes (important)
+- Never use CSS `background-image` for shapes whose position matters. Use a real `<img class="bgN ..." alt="" aria-hidden="true" draggable="false">` inside a `position:relative` section wrapper.
+- Shape rules: `position:absolute; z-index:0; pointer-events:none; user-select:none; height:auto`. All foreground content sits in `.fg` (`position:relative; z-index:1`).
+- Older shared CSS forces `position:relative` on section children, so the absolute rule needs the higher-specificity selector `.canvas.pN>section>.bgN`.
+- Shapes are already faint grey artwork; keep them at opacity 0.6 to 0.9 (the artwork carries the low contrast), never darker than the text can handle.
+
+## Shared pieces (same on every page)
+- **Navbar**: sticky white bar, NM logo left, links About / Patterns / Executive / Products / Up Coming Events, blue Contact Us button, hamburger under 820px.
+- **Footer**: three columns (brand + socials + copyright, Navigate, Programs), background `#E2DCD8`.
+- Contact email: nmtheatreresidence26@gmail.com (contact form opens the visitor's email app).
+
+## Still to fill in
+- Real footer address, social profile links.
+- Cards without their own page yet: Audio Drama, Ekinauganda in Cinema, Theatre Festival.
+- Client copy lives in the supplied text files; where a brief and a text file differ, the text file wording was used (e.g. Page 6 "Stage Presence & Performance Craft:", Page 7 hero subtitle "Your school has got talent, let's polish it!").
