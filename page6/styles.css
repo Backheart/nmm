@@ -530,7 +530,7 @@ svg.deco{overflow:visible}
 .p6 .fg{position:relative;z-index:1}
 /* 2 */
 .p6>.p6-intro{width:100%;max-width:720px;margin-inline:auto;text-align:center;padding:56px 20px 40px;display:grid;justify-items:center;gap:14px}
-.nmi-logo{height:clamp(150px,18vw,190px);width:auto}
+.nmi-logo{height:clamp(150px,18vw,290px);width:auto}
 .p6-intro h2{margin:6px 0 0;font:800 clamp(1.75rem,2.6vw,2.25rem)/1.15 'Hanuman',Georgia,serif;color:#8B261D}
 /* 3 */
 .p6>.p6-spot{position:relative;width:min(92%,960px);max-width:960px;margin:32px auto;padding:96px 24px;box-sizing:border-box}
@@ -544,7 +544,8 @@ svg.deco{overflow:visible}
 .p6-more .intro-line{max-width:680px;margin:0 auto 24px}
 .p6-more .h-up{margin-bottom:24px}
 .p6-more .pair{max-width:800px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.p6-more .pair .ph{border-radius:16px;aspect-ratio:4/5}
+.p6-more .pair .ph{border-radius:16px;aspect-ratio:4/5;}
+
 /* 5 */
 .p6>.p6-platform{width:min(92%,960px);margin:48px auto 0}
 .p6-platform .h-up{margin:32px 0 0}
