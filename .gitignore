@@ -1,0 +1,7 @@
+*.md #ignore markdown files
+README.txt #ignore readme files
+STYLE-GUIDE.md #ignore style guide files
+settings.json #ignore settings files
+*.log #ignore log files
+build/ #ignore build directory
+.env #ignore environment files
