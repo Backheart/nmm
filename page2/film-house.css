@@ -26,8 +26,8 @@ svg.deco{overflow:visible}
 .origin{display:grid;justify-items:center;gap:36px;overflow-x:clip}
 .lead{width:min(92%,680px);margin:0;text-align:center;font-size:1rem;line-height:1.7}
 .lead::first-letter{float:left;font:800 3.6em/.85 'Roboto Slab',Georgia,serif;margin:.06em .1em 0 0;color:#2a2420}
-.strips{display:flex;gap:16px;width:100%;padding-block:14px}
-.strip{flex:1;height:88px;position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 76px,transparent 76px 88px) center/auto 44px repeat-x,rgba(122,112,106,.3);transition:transform .8s var(--bounce-soft)}
+.strips{display:flex;gap:6px;width:100%;padding-block:32px}
+.strip{flex:1;height:120px;position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 76px,transparent 76px 88px) center/auto 44px repeat-x,rgba(122,112,106,.3);transition:transform .8s var(--bounce-soft)}
 .strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(250,240,232,.9) 10px 22px,transparent 22px 32px)}
 .strip::before{top:9px}.strip::after{bottom:9px}
 .strip.l{border-radius:0 8px 8px 0}.strip.r{border-radius:8px 0 0 8px}
@@ -35,7 +35,7 @@ svg.deco{overflow:visible}
 
 /* 3. Production stills */
 .stills{display:grid;justify-items:center;gap:28px}
-.pair{width:min(92%,820px);display:grid;grid-template-columns:864fr 1296fr;gap:24px}
+.pair{width:min(92%,960px);display:grid;grid-template-columns:864fr 1296fr;gap:24px}
 .pair img{width:100%;height:auto;border-radius:14px}
 .narr{width:min(92%,760px);margin:0;font-size:.9375rem;line-height:1.65}
 
