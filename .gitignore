@@ -4,3 +4,4 @@ settings.json #ignore settings files
 *.log #ignore log files
 build/ #ignore build directory
 .env #ignore environment files
+README.md #ignore readme files
