@@ -10,3 +10,5 @@ build/
 #ignore build directory
 .env 
 #ignore environment files
+README.md
+#ignore readme files
